@@ -10,6 +10,10 @@
 //
 // The inline scripts in index.html still run first, so the app boots and takes
 // over normally; the snapshots only improve the first byte that crawlers see.
+//
+// When no browser can be launched (e.g. Vercel's build image), or when
+// PRERENDER_SHELLS_ONLY=1, we write route-specific copies of the built index.html
+// instead. React still renders the real page; crawlers get a valid shell.
 
 import { mkdir, readFile, writeFile } from "node:fs/promises"
 import { existsSync } from "node:fs"
@@ -67,9 +71,12 @@ async function launchBrowser() {
 async function readRoutes() {
   const sitemap = await readFile(path.join(outDir, "sitemap.xml"), "utf8")
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
-  const routes = locs.map((loc) => new URL(loc).pathname)
+  const urlsByRoute = new Map(
+    locs.map((loc) => [new URL(loc).pathname, loc])
+  )
   // Keep order stable and drop duplicates.
-  return [...new Set(routes)]
+  const routes = [...new Set(urlsByRoute.keys())]
+  return { routes, urlsByRoute }
 }
 
 function outputFileFor(route) {
@@ -78,9 +85,50 @@ function outputFileFor(route) {
   return path.join(outDir, clean, "index.html")
 }
 
+/** Give each static shell the canonical/OG URL for its route. */
+function shellForRoute(shell, url) {
+  const canonical = `<link rel="canonical" href="${url}">`
+  let html = shell
+  if (html.includes('rel="canonical"')) {
+    html = html.replace(/<link rel="canonical" href="[^"]*"[^>]*>/, canonical)
+  } else {
+    html = html.replace("</head>", `    ${canonical}\n  </head>`)
+  }
+  return html.replace(
+    /(<meta property="og:url" content=")[^"]*("[^>]*>)/,
+    `$1${url}$2`
+  )
+}
+
+/**
+ * Fallback for build environments (like Vercel) where Chromium cannot launch.
+ * React still renders the real page in the browser; these files just give
+ * crawlers a valid document and route-correct metadata for every URL.
+ */
+async function writeShells(routes, urlsByRoute) {
+  const shell = await readFile(path.join(outDir, "index.html"), "utf8")
+  for (const route of routes) {
+    const file = outputFileFor(route)
+    await mkdir(path.dirname(file), { recursive: true })
+    await writeFile(
+      file,
+      shellForRoute(shell, urlsByRoute.get(route)),
+      "utf8"
+    )
+    log(`wrote ${path.relative(root, file)} (static shell)`)
+  }
+  log(`done: ${routes.length} pages (static shell fallback)`)
+}
+
 async function main() {
-  const routes = await readRoutes()
+  const { routes, urlsByRoute } = await readRoutes()
   log(`routes: ${routes.join(", ")}`)
+
+  if (process.env.PRERENDER_SHELLS_ONLY === "1") {
+    log("PRERENDER_SHELLS_ONLY=1, skipping browser")
+    await writeShells(routes, urlsByRoute)
+    return
+  }
 
   const server = await preview({
     root,
@@ -91,7 +139,17 @@ async function main() {
     server.resolvedUrls?.local?.[0]?.replace(/\/$/, "") ??
     "http://127.0.0.1:4321"
 
-  const browser = await launchBrowser()
+  let browser
+  try {
+    browser = await launchBrowser()
+  } catch (err) {
+    const firstLine = String(err).split("\n")[0]
+    log(`browser unavailable (${firstLine}); writing static shells instead`)
+    await server.close()
+    await writeShells(routes, urlsByRoute)
+    return
+  }
+
   const snapshots = new Map()
 
   try {

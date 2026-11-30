@@ -20,7 +20,7 @@ npm run dev
 | `npm run lint`      | Run ESLint                                                |
 | `npm run test`      | Run Vitest                                                |
 
-The build prerenders the routes listed in `public/sitemap.xml` with Puppeteer, so crawlers get fully rendered HTML for each page. The SPA fallback in `vercel.json` handles any unknown route.
+The build prerenders the routes listed in `public/sitemap.xml` with Puppeteer, so crawlers get fully rendered HTML for each page. Vercel's build image has no usable Chromium, so `vercel.json` sets `PRERENDER_SHELLS_ONLY=1`: each route gets a valid static shell with route-correct canonical/OG URLs instead, and React renders the full page in the browser. The SPA fallback handles any unknown route.
 
 ## Deploying to Vercel
 
