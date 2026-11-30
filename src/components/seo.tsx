@@ -1,6 +1,6 @@
 import { useEffect } from "react"
 
-const BASE_URL = "https://diwash-9.github.io"
+const BASE_URL = "https://devrajkhatiwada.com.np"
 
 type MetaAttr = "name" | "property"
 

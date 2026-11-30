@@ -1,8 +1,11 @@
 {
-  "name": "diwash-9.github.io",
+  "name": "portfolio",
   "private": true,
   "version": "0.1.0",
   "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build && npm run prerender",

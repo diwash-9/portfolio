@@ -1,25 +1,34 @@
-<h1 align="center">Hi 👋, I'm Devraj</h1>
-<h3 align="center">A Computer Science Student from Nepal</h3>
+# Devraj Khatiwada — Portfolio
 
-<p align="left"> <img src="https://komarev.com/ghpvc/?username=diwash-9&label=Profile%20views&color=0e75b6&style=flat" alt="diwash-9" /> </p>
+A multi-page portfolio built with React, TypeScript, Tailwind CSS, and Vite. Live at [devrajkhatiwada.com.np](https://devrajkhatiwada.com.np).
 
-<p align="left"> <a href="https://github.com/ryo-ma/github-profile-trophy"><img src="https://github-profile-trophy.vercel.app/?username=diwash-9" alt="diwash-9" /></a> </p>
+## Local development
 
-- 🌱 I’m currently learning **Data Structures and Algorithms in Java**
+```bash
+npm ci
+npm run dev
+```
 
-- 📫 How to reach me **devrajkhatiwada003@gmail.com**
+## Scripts
 
-- ⚡ Fun fact **I have a YouTube Channel**
+| Command             | What it does                                              |
+| ------------------- | --------------------------------------------------------- |
+| `npm run dev`       | Start the Vite dev server                                 |
+| `npm run build`     | Typecheck, build, then prerender every route in `dist/`    |
+| `npm run preview`   | Preview the built site locally                            |
+| `npm run typecheck` | Run TypeScript checks                                     |
+| `npm run lint`      | Run ESLint                                                |
+| `npm run test`      | Run Vitest                                                |
 
-<h3 align="left">Connect with me:</h3>
-<p align="left">
-<a href="https://linkedin.com/in/devraj (diwash) khatiwada" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/linked-in-alt.svg" alt="devraj (diwash) khatiwada" height="30" width="40" /></a>
-<a href="https://instagram.com/diwash_9" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg" alt="diwash_9" height="30" width="40" /></a>
-<a href="https://www.youtube.com/c/thedevworld" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/youtube.svg" alt="thedevworld" height="30" width="40" /></a>
-<a href="https://www.leetcode.com/diwash-9" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/leet-code.svg" alt="diwash-9" height="30" width="40" /></a>
-</p>
+The build prerenders the routes listed in `public/sitemap.xml` with Puppeteer, so crawlers get fully rendered HTML for each page. The SPA fallback in `vercel.json` handles any unknown route.
 
-<h3 align="left">Languages and Tools:</h3>
-<p align="left"> <a href="https://www.cprogramming.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/c/c-original.svg" alt="c" width="40" height="40"/> </a> <a href="https://www.w3schools.com/cpp/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" alt="cplusplus" width="40" height="40"/> </a> <a href="https://www.figma.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/figma/figma-icon.svg" alt="figma" width="40" height="40"/> </a> <a href="https://git-scm.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="git" width="40" height="40"/> </a> <a href="https://www.java.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" alt="java" width="40" height="40"/> </a> <a href="https://www.linux.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg" alt="linux" width="40" height="40"/> </a> <a href="https://www.photoshop.com/en" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/photoshop/photoshop-line.svg" alt="photoshop" width="40" height="40"/> </a> <a href="https://www.python.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="python" width="40" height="40"/> </a> </p>
+## Deploying to Vercel
 
-<p><img align="center" src="https://github-readme-stats.vercel.app/api/top-langs?username=diwash-9&show_icons=true&locale=en&layout=compact" alt="diwash-9" /></p>
+Import this repository into Vercel. The settings are already in `vercel.json`:
+
+- **Framework preset:** Vite
+- **Build command:** `npm run build`
+- **Output directory:** `dist`
+- **Install command:** `npm ci`
+
+After the first deployment, add `devrajkhatiwada.com.np` under **Project → Settings → Domains**. For an apex domain, point an `A` record at `76.76.21.21`, and optionally add a `www` `CNAME` to `cname.vercel-dns.com`.

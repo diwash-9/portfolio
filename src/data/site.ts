@@ -1,7 +1,7 @@
 export const site = {
   name: "Devraj Khatiwada",
   handle: "diwash-9",
-  domain: "diwash-9.github.io",
+  domain: "devrajkhatiwada.com.np",
   location: "Kathmandu, Nepal",
   timeZone: "Asia/Kathmandu",
   lede: "I build web apps, Linux desktop tools, and teach computer science on the side.",
