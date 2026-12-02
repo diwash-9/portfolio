@@ -3,51 +3,68 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Devraj Khatiwada</title>
+    <title>Devraj Khatiwada — Computer Science, Software, Teaching</title>
     <meta
       name="description"
-      content="Portfolio of Devraj Khatiwada, CS student from Nepal. Web apps like Bidhan and Matchday, Linux tools for Omarchy, and teaching resources."
+      content="Devraj Khatiwada is a B.Sc. CSIT student at Tribhuvan University, builder of Bidhan and Matchday, and founder of Digital Nomad Academy."
     />
-    <meta property="og:title" content="Devraj Khatiwada" />
+    <meta name="author" content="Devraj Khatiwada" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://www.devrajkhatiwada.com.np/" />
+
+    <meta
+      property="og:title"
+      content="Devraj Khatiwada — Computer Science, Software, Teaching"
+    />
     <meta
       property="og:description"
-      content="Projects, tools, and teaching material. Bidhan, Matchday, Omarchy tools, and playlists."
+      content="Computer science student, full-stack builder, and technical educator in Kathmandu, Nepal."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://devrajkhatiwada.com.np/" />
-    <meta property="og:image" content="https://devrajkhatiwada.com.np/og.png" />
+    <meta property="og:url" content="https://www.devrajkhatiwada.com.np/" />
+    <meta
+      property="og:image"
+      content="https://www.devrajkhatiwada.com.np/og.png"
+    />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Devraj Khatiwada — computer science, software, and teaching"
+    />
+    <meta property="og:site_name" content="Devraj Khatiwada" />
+    <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Devraj Khatiwada" />
+    <meta
+      name="twitter:title"
+      content="Devraj Khatiwada — Computer Science, Software, Teaching"
+    />
     <meta
       name="twitter:description"
-      content="Projects, tools, and teaching material. Bidhan, Matchday, Omarchy tools, and playlists."
+      content="Computer science student, full-stack builder, and technical educator in Kathmandu, Nepal."
     />
-    <meta name="twitter:image" content="https://devrajkhatiwada.com.np/og.png" />
+    <meta
+      name="twitter:image"
+      content="https://www.devrajkhatiwada.com.np/og.png"
+    />
+
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta
-      name="theme-color"
-      content="#f6f2e9"
-      media="(prefers-color-scheme: light)"
-    />
-    <meta
-      name="theme-color"
-      content="#16140f"
-      media="(prefers-color-scheme: dark)"
-    />
+    <meta name="theme-color" content="#f4f4f4" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+
     <script>
-      // Apply the saved theme before first paint to avoid a flash of the
-      // wrong colour scheme.
+      // Apply the saved theme before first paint to avoid a flash of the wrong
+      // colour scheme. localStorage is only read here; it is written when the
+      // visitor toggles the theme themselves.
       ;(function () {
         try {
           var stored = localStorage.getItem("theme")
@@ -58,8 +75,58 @@
           var root = document.documentElement
           root.classList.toggle("dark", dark)
           root.style.colorScheme = dark ? "dark" : "light"
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute("content", dark ? "#0e0e0e" : "#f4f4f4")
         } catch (e) {}
       })()
+    </script>
+
+    <script type="application/ld+json" id="structured-data">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://www.devrajkhatiwada.com.np/#person",
+            "name": "Devraj Khatiwada",
+            "url": "https://www.devrajkhatiwada.com.np/",
+            "email": "mailto:devrajkhatiwada003@gmail.com",
+            "jobTitle": "Computer Science Student",
+            "description": "B.Sc. CSIT student at Tribhuvan University, builder of Bidhan and Matchday, and founder of Digital Nomad Academy.",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Kathmandu",
+              "addressCountry": "NP"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Samriddhi College, Tribhuvan University"
+            },
+            "sameAs": [
+              "https://github.com/diwash-9",
+              "https://www.linkedin.com/in/devrajkhatiwada/",
+              "https://medium.com/@devrajkhatiwada003",
+              "https://www.youtube.com/@digitalnomadacademy2"
+            ],
+            "knowsAbout": [
+              "Software engineering",
+              "Artificial intelligence",
+              "Computer science education"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.devrajkhatiwada.com.np/#website",
+            "url": "https://www.devrajkhatiwada.com.np/",
+            "name": "Devraj Khatiwada",
+            "description": "Computer science, software, and teaching.",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://www.devrajkhatiwada.com.np/#person"
+            }
+          }
+        ]
+      }
     </script>
   </head>
   <body>

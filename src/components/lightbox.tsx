@@ -25,6 +25,7 @@ export function Lightbox({
   onIndexChange: (index: number) => void
 }) {
   const dialogRef = useRef<HTMLDivElement>(null)
+  const returnFocusRef = useRef<HTMLElement | null>(null)
   const item = items[index]
   const multiple = items.length > 1
 
@@ -36,24 +37,63 @@ export function Lightbox({
     onIndexChange((index + 1) % items.length)
   }, [index, items.length, onIndexChange])
 
-  // Close on Escape and navigate with the arrow keys.
+  // Close on Escape, navigate with the arrow keys, and keep Tab inside the
+  // dialog while it is open.
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") onClose()
-      else if (e.key === "ArrowLeft" && multiple) goPrev()
-      else if (e.key === "ArrowRight" && multiple) goNext()
+      if (e.key === "Escape") {
+        onClose()
+        return
+      }
+      if (e.key === "ArrowLeft" && multiple) {
+        goPrev()
+        return
+      }
+      if (e.key === "ArrowRight" && multiple) {
+        goNext()
+        return
+      }
+      if (e.key !== "Tab" || !dialogRef.current) return
+
+      const focusable = Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      )
+      if (focusable.length === 0) return
+
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      const active = document.activeElement
+
+      if (e.shiftKey && (active === first || active === dialogRef.current)) {
+        e.preventDefault()
+        last.focus()
+      } else if (
+        !e.shiftKey &&
+        (active === last || active === dialogRef.current)
+      ) {
+        e.preventDefault()
+        first.focus()
+      }
     }
     window.addEventListener("keydown", onKeyDown)
     return () => window.removeEventListener("keydown", onKeyDown)
   }, [goPrev, goNext, multiple, onClose])
 
-  // Lock background scroll and move focus into the dialog while open.
+  // Lock background scroll, move focus into the dialog, and restore the
+  // trigger's focus when the viewer closes.
   useEffect(() => {
     const previous = document.body.style.overflow
+    returnFocusRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null
     document.body.style.overflow = "hidden"
     dialogRef.current?.focus()
     return () => {
       document.body.style.overflow = previous
+      returnFocusRef.current?.focus()
     }
   }, [])
 
@@ -77,7 +117,7 @@ export function Lightbox({
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="rounded-md p-1.5 text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+          className="p-1.5 text-white/80 transition-colors hover:bg-white/10 hover:text-white"
         >
           <X className="size-5" />
         </button>
@@ -92,7 +132,7 @@ export function Lightbox({
               goPrev()
             }}
             aria-label="Previous certificate"
-            className="absolute left-2 z-10 rounded-full bg-white/10 p-2 text-white transition-colors hover:bg-white/20 sm:left-6"
+            className="absolute left-2 z-10 border border-white/20 bg-white/10 p-2 text-white transition-colors hover:bg-white/20 sm:left-6"
           >
             <ChevronLeft className="size-6" />
           </button>
@@ -103,7 +143,7 @@ export function Lightbox({
           alt={item.title}
           loading="eager"
           onClick={(e) => e.stopPropagation()}
-          className="max-h-full max-w-full rounded-lg object-contain shadow-2xl"
+          className="max-h-full max-w-full object-contain"
         />
 
         {multiple ? (
@@ -114,7 +154,7 @@ export function Lightbox({
               goNext()
             }}
             aria-label="Next certificate"
-            className="absolute right-2 z-10 rounded-full bg-white/10 p-2 text-white transition-colors hover:bg-white/20 sm:right-6"
+            className="absolute right-2 z-10 border border-white/20 bg-white/10 p-2 text-white transition-colors hover:bg-white/20 sm:right-6"
           >
             <ChevronRight className="size-6" />
           </button>
@@ -122,7 +162,7 @@ export function Lightbox({
       </div>
 
       <div className="px-4 pb-6 text-center text-white sm:px-6">
-        <p className="font-serif text-lg font-medium">{item.title}</p>
+        <p className="text-lg font-medium">{item.title}</p>
         {item.note ? (
           <p className="mx-auto mt-1 max-w-xl text-sm text-white/70">
             {item.note}

@@ -1,39 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://devrajkhatiwada.com.np/</loc>
+    <loc>https://www.devrajkhatiwada.com.np/</loc>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://devrajkhatiwada.com.np/projects</loc>
+    <loc>https://www.devrajkhatiwada.com.np/projects</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://devrajkhatiwada.com.np/projects/bidhan</loc>
+    <loc>https://www.devrajkhatiwada.com.np/projects/bidhan</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://devrajkhatiwada.com.np/projects/matchday</loc>
+    <loc>https://www.devrajkhatiwada.com.np/projects/matchday</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://devrajkhatiwada.com.np/tools</loc>
+    <loc>https://www.devrajkhatiwada.com.np/writing</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://devrajkhatiwada.com.np/archive</loc>
+    <loc>https://www.devrajkhatiwada.com.np/teaching</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.devrajkhatiwada.com.np/tools</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.devrajkhatiwada.com.np/archive</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://devrajkhatiwada.com.np/teaching</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://devrajkhatiwada.com.np/credentials</loc>
+    <loc>https://www.devrajkhatiwada.com.np/credentials</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://devrajkhatiwada.com.np/about</loc>
+    <loc>https://www.devrajkhatiwada.com.np/about</loc>
     <priority>0.7</priority>
   </url>
 </urlset>

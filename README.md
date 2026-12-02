@@ -1,6 +1,6 @@
 # Devraj Khatiwada — Portfolio
 
-A multi-page portfolio built with React, TypeScript, Tailwind CSS, and Vite. Live at [devrajkhatiwada.com.np](https://devrajkhatiwada.com.np).
+A multi-page portfolio built with React, TypeScript, Tailwind CSS, and Vite. Live at [www.devrajkhatiwada.com.np](https://www.devrajkhatiwada.com.np).
 
 ## Local development
 

@@ -9,11 +9,13 @@ export type Project = {
   slug: string
   title: string
   nativeTitle?: string
+  kind: string
   status: string
   /** One-line pitch, used on cards and detail pages. */
   tagline: string
   problem: string
   summary: string
+  role: string
   diagram?: string
   /** What the app actually does, as short bullets. */
   features: string[]
@@ -28,12 +30,14 @@ export const projects: Project[] = [
     slug: "bidhan",
     title: "Bidhan",
     nativeTitle: "विधान",
+    kind: "Web application",
     status: "Live",
     tagline: "The Constitution of Nepal, rebuilt as lessons you can finish.",
     problem:
       "The Constitution of Nepal runs to 308 articles, and most people meet it as a PDF. What if studying it felt closer to a language app than to homework?",
     summary:
       "Bidhan organizes all 308 articles into lessons along a branching unlock path. Each lesson pairs reading with a quiz, with hearts, XP, streaks, and leaderboards. Includes full-text search and an admin panel.",
+    role: "Independent project — product design, frontend, backend, content structure, and deployment.",
     diagram: `Part 1: Art. 4 --> Art. 5 --> Art. 6
                 \\-> Art. 9 (unlocks after 4 + 5)
 328 edges like this, not a straight line`,
@@ -54,20 +58,22 @@ export const projects: Project[] = [
     ],
     links: [
       { label: "Open the app", href: "https://bidhan.vercel.app" },
-      { label: "Repository", href: "https://github.com/diwash-9/bidhan" },
       { label: "API docs", href: "https://bidhan-api.onrender.com/docs" },
     ],
+    note: "Source is private for now.",
   },
   {
     id: "matchday",
     slug: "matchday",
     title: "Matchday",
+    kind: "Web application",
     status: "Live, v1.0.0",
     tagline: "Tournament operations, from the draw to the certificates.",
     problem:
       "Small tournaments tend to run on a spreadsheet, a group chat, and hope. Scores go missing, tables go stale, and nobody knows when they play next.",
     summary:
       "Matchday carries a tournament from registration to certificates: group draw, fixtures, points tables, knockout brackets, a certificate designer, and public pages that teams can follow without logging in.",
+    role: "Independent project — product design, data model, interface, and deployment.",
     features: [
       "Registration through to final certificates",
       "Group draw and automatic fixture generation",

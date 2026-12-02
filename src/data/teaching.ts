@@ -1,3 +1,20 @@
+export const academy = {
+  name: "Digital Nomad Academy",
+  founded: "2024",
+  role: "Founder & Technical Educator",
+  description:
+    "Digital Nomad Academy is an educational channel I started in 2024. It publishes structured video lectures for students working through CSIT, BCA, BIM, and engineering syllabi, with a focus on numerical methods, computer networks, operating systems, and data analysis.",
+  reach:
+    "50+ lectures published, with 500+ active student viewers each month. I also contribute study material with HamroCSIT.",
+  href: "https://www.youtube.com/@digitalnomadacademy2",
+}
+
+export const teachingStats = [
+  { value: "50+", label: "video lectures published" },
+  { value: "500+", label: "active student viewers each month" },
+  { value: "2024", label: "teaching since" },
+]
+
 export type Playlist = {
   id: string
   title: string
@@ -15,8 +32,8 @@ export const playlists: Playlist[] = [
     videos: 26,
     channel: "Digital Nomad Academy",
     about:
-      "Numerical Methods chapter by chapter, from non-linear equations to differentiation and integration, with worked examples.",
-    for: "bachelor level students taking Numerical Methods. Taught in Nepali.",
+      "Numerical methods chapter by chapter, from non-linear equations to differentiation and integration, with worked examples.",
+    for: "Bachelor-level students taking Numerical Methods. Taught in Nepali.",
     href: "https://www.youtube.com/playlist?list=PL_t29gGD01swfExTzXakkyyuExvVdsh9b",
   },
   {
@@ -25,7 +42,7 @@ export const playlists: Playlist[] = [
     videos: 10,
     channel: "Digital Nomad Academy",
     about:
-      "exploratory data analysis in Python on 25 years of football match data, from cleaning to insights.",
+      "Exploratory data analysis in Python on 25 years of football match data, from cleaning to insights.",
     for: "Python learners meeting data analysis for the first time.",
     href: "https://www.youtube.com/playlist?list=PLLSUNk1as9EE",
   },
@@ -35,42 +52,23 @@ export const playlists: Playlist[] = [
     videos: 3,
     channel: "Digital Nomad Academy",
     about:
-      "walkthroughs of the first three semester CSIT syllabi with study resources.",
-    for: "current and incoming BSc.CSIT students.",
+      "Walkthroughs of the first three semester CSIT syllabi with study resources.",
+    for: "Current and incoming BSc.CSIT students.",
     href: "https://www.youtube.com/playlist?list=PL_t29gGD01symSIyiEgRc5KgUDnsg9Sp6",
   },
 ]
 
-export const aboutFacts = [
+export const teachingPrinciples = [
   {
-    label: "Study",
-    value:
-      "BSc CSIT, Samriddhi College, Tribhuvan University, 2023 to 2027 (in progress)",
+    title: "Start from the syllabus",
+    note: "Map the lesson to what students are actually examined on, then earn the detour.",
   },
   {
-    label: "Teaching",
-    value: "Digital Nomad Academy (from 2024), study material with HamroCSIT",
+    title: "Work the examples",
+    note: "Show the method on a concrete problem instead of explaining it in the abstract.",
   },
   {
-    label: "Elsewhere",
-    value: "Founding member, Samriddhi IT Club; Cisco IT Essentials",
-  },
-]
-
-export const contacts = [
-  {
-    label: "devrajkhatiwada003@gmail.com",
-    note: "Email, replies within a day",
-    href: "mailto:devrajkhatiwada003@gmail.com",
-  },
-  {
-    label: "github.com/diwash-9",
-    note: "Code and docs",
-    href: "https://github.com/diwash-9",
-  },
-  {
-    label: "LinkedIn",
-    note: "Work and teaching history",
-    href: "https://www.linkedin.com/in/devrajkhatiwada/",
+    title: "Keep the language direct",
+    note: "Teach in Nepali where it lowers the barrier, and keep the technical vocabulary intact.",
   },
 ]

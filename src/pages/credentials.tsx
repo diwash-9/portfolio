@@ -1,11 +1,10 @@
 import { useMemo, useState } from "react"
 import { Maximize2 } from "lucide-react"
+import { FilterTabs } from "@/components/filter-tabs"
 import { PageHeader } from "@/components/page-header"
+import { Picture } from "@/components/picture"
 import { Seo } from "@/components/seo"
 import { Lightbox } from "@/components/lightbox"
-import { Picture } from "@/components/picture"
-import { Badge } from "@/components/ui/badge"
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import {
   credentialFilters,
   credentials,
@@ -13,6 +12,21 @@ import {
   type CredentialFilter,
 } from "@/data/credentials"
 import { site } from "@/data/site"
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: `Credentials — ${site.name}`,
+  url: `${site.url}/credentials`,
+  description:
+    "Certifications, hackathons, workshops, and recognitions earned by Devraj Khatiwada.",
+  hasPart: credentials.map((entry) => ({
+    "@type": "CreativeWork",
+    name: entry.title,
+    description: entry.note,
+    creator: entry.issuer,
+  })),
+}
 
 export default function Credentials() {
   const [filter, setFilter] = useState<CredentialFilter>("all")
@@ -27,7 +41,7 @@ export default function Credentials() {
   )
 
   const lightboxItems = visible.map((entry) => {
-    const meta = [entry.issuer, entry.date].filter(Boolean).join(" · ")
+    const meta = [entry.issuer, entry.date].filter(Boolean).join(", ")
     return {
       image: entry.image,
       title: entry.title,
@@ -36,80 +50,94 @@ export default function Credentials() {
   })
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="container-editorial page">
       <Seo
-        title={`Credentials · ${site.name}`}
+        title={`Credentials — ${site.name}`}
         description="Certificates, hackathons, workshops, and recognitions earned by Devraj Khatiwada, with the originals to view."
         path="/credentials"
         ogImage="/og/credentials.png"
+        jsonLd={schema}
       />
+
       <PageHeader
-        kicker="Credentials"
-        title="Certificates, hackathons, and coursework."
+        title="Certificates, hackathons, and recognition."
+        lede="A record of courses, competitions, workshops, and campus contributions. Open any item to view the original."
       />
 
-      <div className="flex flex-col gap-6">
-        <Tabs
-          value={filter}
-          onValueChange={(v) => setFilter(v as CredentialFilter)}
-        >
-          <TabsList className="flex-wrap">
-            {credentialFilters.map((option) => (
-              <TabsTrigger key={option.value} value={option.value}>
-                {option.label}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </Tabs>
+      <div className="page-content">
+        <h2 className="sr-only">Credentials collection</h2>
+        <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <FilterTabs
+              label="Filter credentials by type"
+              value={filter}
+              options={credentialFilters}
+              onChange={setFilter}
+              panelId="credentials-results"
+              idPrefix="credentials-filter"
+            />
 
-        <p className="font-mono text-xs text-muted-foreground" role="status">
-          {visible.length === credentials.length
-            ? `${credentials.length} credentials`
-            : `${visible.length} of ${credentials.length} credentials`}
-        </p>
+            <p className="meta" role="status">
+              {visible.length === credentials.length
+                ? `${credentials.length} credentials`
+                : `${visible.length} of ${credentials.length} credentials`}
+            </p>
+          </div>
 
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map((entry, i) => (
-            <li key={entry.id}>
-              <button
-                type="button"
-                onClick={() => setOpenIndex(i)}
-                className="group relative flex h-full w-full flex-col overflow-hidden rounded-2xl bg-card text-left shadow-sm ring-1 ring-border/70 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:ring-primary/40 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-              >
-                <span className="relative block aspect-4/3 overflow-hidden bg-muted">
-                  <Picture
-                    src={entry.thumb}
-                    alt={`${entry.title} certificate`}
-                    className="size-full object-contain p-3 transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                  />
-                  <span className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/45 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                  <Badge
-                    variant="secondary"
-                    className="absolute top-3 left-3 rounded-full bg-background/85 font-mono text-[11px] tracking-wide shadow-sm backdrop-blur-sm"
+          <div
+            id="credentials-results"
+            role="tabpanel"
+            aria-labelledby={`credentials-filter-${filter}`}
+          >
+            <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+              {visible.map((entry, index) => (
+                <li key={entry.id}>
+                  <button
+                    type="button"
+                    onClick={() => setOpenIndex(index)}
+                    aria-label={`${entry.title} certificate`}
+                    className="group flex h-full w-full flex-col text-left"
                   >
-                    {kindLabels[entry.kind]}
-                  </Badge>
-                  <span className="absolute right-3 bottom-3 translate-y-1 rounded-full bg-background/85 p-2 text-foreground opacity-0 shadow-sm backdrop-blur-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                    <Maximize2 className="size-4" />
-                  </span>
-                </span>
-                <span className="flex flex-1 flex-col gap-1.5 p-5">
-                  <span className="font-serif text-lg leading-snug font-medium tracking-tight">
-                    {entry.title}
-                  </span>
-                  {entry.issuer || entry.date ? (
-                    <span className="font-mono text-xs text-muted-foreground">
-                      {[entry.issuer, entry.date].filter(Boolean).join(" · ")}
+                    <span className="relative block aspect-[4/3] w-full overflow-hidden border border-border bg-surface p-3 transition-colors group-hover:border-foreground">
+                      <Picture
+                        src={entry.thumb}
+                        alt={`${entry.title} certificate`}
+                        className="size-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                      />
+                      <span className="absolute right-3 bottom-3 grid size-8 place-items-center border border-border bg-background text-foreground opacity-0 transition-opacity group-hover:opacity-100">
+                        <Maximize2 className="size-3.5" aria-hidden="true" />
+                      </span>
                     </span>
-                  ) : null}
-                  <span className="mt-auto pt-2 text-sm text-muted-foreground">
-                    {entry.note}
-                  </span>
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
+                    <span className="mt-4 flex flex-1 flex-col gap-1">
+                      <span className="font-display text-xl leading-tight">
+                        {entry.title}
+                      </span>
+                      {entry.issuer || entry.date ? (
+                        <span className="text-xs text-muted-foreground">
+                          {[entry.issuer, entry.date]
+                            .filter(Boolean)
+                            .join(", ")}
+                        </span>
+                      ) : null}
+                      <span className="meta mt-auto pt-2">
+                        {kindLabels[entry.kind]}
+                      </span>
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-16 border-t border-border pt-8">
+          <h2 className="section-title">About the originals.</h2>
+          <p className="mt-4 max-w-2xl text-sm text-muted-foreground">
+            Dates are shown where they are available on the original document.
+            The certificates are kept as scans; use the viewer for a closer
+            look.
+          </p>
+        </div>
       </div>
 
       {openIndex !== null ? (

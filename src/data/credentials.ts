@@ -26,6 +26,8 @@ export type Credential = {
   image: string
   /** Small preview used in the grid. */
   thumb: string
+  /** Highlighted on the home page. */
+  selected?: boolean
 }
 
 export const credentials: Credential[] = [
@@ -37,6 +39,7 @@ export const credentials: Credential[] = [
     note: "PC hardware, operating systems, networking, and security fundamentals.",
     image: "/certificates/cisco-it-essentials.jpg",
     thumb: "/certificates/cisco-it-essentials-thumb.jpg",
+    selected: true,
   },
   {
     id: "cisco-it-essentials-2",
@@ -55,6 +58,7 @@ export const credentials: Credential[] = [
     note: "Python fundamentals, from data types and OOP to modules and file handling.",
     image: "/certificates/pcap-python-essentials.jpg",
     thumb: "/certificates/pcap-python-essentials-thumb.jpg",
+    selected: true,
   },
   {
     id: "securitypal-hackathon",
@@ -91,6 +95,7 @@ export const credentials: Credential[] = [
     note: "Participation in the Hult Prize, a global student social-entrepreneurship competition.",
     image: "/certificates/hult-prize.jpg",
     thumb: "/certificates/hult-prize-thumb.jpg",
+    selected: true,
   },
   {
     id: "hr-essentials-workshop",
@@ -108,10 +113,11 @@ export const credentials: Credential[] = [
     note: "Recognised for contributions to the Samriddhi IT Club.",
     image: "/certificates/samriddhi-contribution.jpg",
     thumb: "/certificates/samriddhi-contribution-thumb.jpg",
+    selected: true,
   },
   {
     id: "samriddhi-token-of-love",
-    title: "Token of Love · Samriddhi IT Club",
+    title: "Token of Love, Samriddhi IT Club",
     issuer: "Samriddhi IT Club",
     kind: "Recognition",
     note: "A token of appreciation from the Samriddhi IT Club.",

@@ -1,7 +1,5 @@
-import { Check, Copy } from "lucide-react"
 import { useState } from "react"
-import { toast } from "sonner"
-import { Button } from "@/components/ui/button"
+import { Check, Copy } from "lucide-react"
 
 export function CopyCommand({ command }: { command: string }) {
   const [copied, setCopied] = useState(false)
@@ -10,33 +8,31 @@ export function CopyCommand({ command }: { command: string }) {
     try {
       await navigator.clipboard.writeText(command)
       setCopied(true)
-      toast.success("Copied to clipboard")
-      window.setTimeout(() => setCopied(false), 1500)
+      window.setTimeout(() => setCopied(false), 1800)
     } catch {
-      toast.error("Could not copy")
+      // Clipboard access can fail; selecting the command is still possible.
     }
   }
 
   return (
-    <div className="flex items-center gap-2 rounded-lg border border-border bg-muted/60 py-1.5 pr-1.5 pl-3">
-      <code className="flex-1 overflow-x-auto font-mono text-xs whitespace-nowrap text-muted-foreground">
-        {command}
-      </code>
-      <Button
+    <div className="command">
+      <code className="command-text">{command}</code>
+      <button
         type="button"
-        variant="ghost"
-        size="sm"
         onClick={copy}
-        aria-label="Copy command"
-        className="shrink-0 gap-1.5 font-mono text-xs"
+        aria-label={copied ? "Command copied" : "Copy command"}
+        className="command-button"
       >
         {copied ? (
-          <Check className="size-3.5" />
+          <Check className="size-3.5" aria-hidden="true" />
         ) : (
-          <Copy className="size-3.5" />
+          <Copy className="size-3.5" aria-hidden="true" />
         )}
-        {copied ? "Copied" : "Copy"}
-      </Button>
+        <span>{copied ? "Copied" : "Copy"}</span>
+      </button>
+      <span className="sr-only" aria-live="polite">
+        {copied ? "Command copied to clipboard" : ""}
+      </span>
     </div>
   )
 }

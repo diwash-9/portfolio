@@ -1,13 +1,11 @@
 import { useMemo, useRef, useState } from "react"
 import { Search } from "lucide-react"
+import { FilterTabs } from "@/components/filter-tabs"
 import { PageHeader } from "@/components/page-header"
 import { Seo } from "@/components/seo"
-import { Badge } from "@/components/ui/badge"
-import { Input } from "@/components/ui/input"
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { archive, archiveFilters, kindLabels } from "@/data/archive"
-import { filterArchive, type ArchiveFilter } from "@/lib/archive"
 import { site } from "@/data/site"
+import { filterArchive, type ArchiveFilter } from "@/lib/archive"
 
 type Filter = ArchiveFilter
 
@@ -35,101 +33,120 @@ export default function Archive() {
   }
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="container-editorial page">
       <Seo
-        title="Archive · Devraj Khatiwada"
+        title={`Archive — ${site.name}`}
         description="Coursework, games, and utilities: everything else Devraj Khatiwada has built, searchable."
         path="/archive"
         ogImage="/og/archive.png"
       />
+
       <PageHeader
-        kicker="Archive"
         title="Coursework, games, and utilities."
-        lede="Everything else I have built, searchable. The two big projects live on the projects page."
+        lede="Everything else I have built, searchable. The two large projects live on the projects page."
       />
 
-      <div className="flex flex-col gap-5">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="relative w-full sm:max-w-xs">
-            <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-            <Input
+      <div className="page-content">
+        <h2 className="sr-only">Archive entries</h2>
+        <div className="archive-toolbar">
+          <div className="archive-search">
+            <Search
+              className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-faint"
+              aria-hidden="true"
+            />
+            <input
               ref={searchRef}
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={onSearchKeyDown}
-              placeholder="Search name, stack, or idea..."
+              placeholder="Search name, stack, or idea…"
               aria-label="Search the archive"
-              className="pl-9"
+              className="filter-input"
             />
           </div>
-          <Tabs value={filter} onValueChange={(v) => setFilter(v as Filter)}>
-            <TabsList className="flex-wrap">
-              {archiveFilters.map((option) => (
-                <TabsTrigger key={option.value} value={option.value}>
-                  {option.label}
-                </TabsTrigger>
-              ))}
-            </TabsList>
-          </Tabs>
+
+          <FilterTabs
+            label="Filter archive by type"
+            value={filter}
+            options={archiveFilters}
+            onChange={setFilter}
+            panelId="archive-results"
+            idPrefix="archive-filter"
+          />
         </div>
 
-        <p className="font-mono text-xs text-muted-foreground" role="status">
-          {query || filter !== "all"
-            ? `${results.length} of ${archive.length} entries`
-            : `${archive.length} entries`}
-        </p>
-
-        {results.length === 0 ? (
-          <p className="py-10 text-center text-sm text-muted-foreground">
-            No matches. Try a shorter term, or{" "}
-            <button
-              type="button"
-              onClick={reset}
-              className="text-foreground underline underline-offset-4"
-            >
-              clear the search
-            </button>
-            .
+        <div
+          id="archive-results"
+          role="tabpanel"
+          aria-labelledby={`archive-filter-${filter}`}
+        >
+          <p className="meta mt-6" role="status">
+            {query || filter !== "all"
+              ? `${results.length} of ${archive.length} entries`
+              : `${archive.length} entries`}
           </p>
-        ) : (
-          <ul className="divide-y divide-border border-y border-border">
-            {results.map((entry) => (
-              <li
-                key={entry.name}
-                className="flex flex-col gap-1.5 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
-              >
-                <div className="flex items-baseline gap-3">
-                  <a
-                    href={entry.href}
-                    target="_blank"
-                    rel="noopener"
-                    className="font-medium underline-offset-4 hover:underline"
-                  >
-                    {entry.name}
-                  </a>
-                  <Badge variant="muted" className="font-mono">
-                    {kindLabels[entry.kind]}
-                  </Badge>
-                </div>
-                <p className="text-sm text-muted-foreground sm:text-right">
-                  {entry.note}
-                </p>
-              </li>
-            ))}
-          </ul>
-        )}
 
-        <p className="text-sm">
-          <a
-            href={site.githubRepos}
-            target="_blank"
-            rel="noopener"
-            className="text-primary underline underline-offset-4"
-          >
-            All repositories on GitHub
-          </a>
-        </p>
+          {results.length === 0 ? (
+            <div className="archive-empty">
+              <p className="font-display text-3xl leading-tight">No matches.</p>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Try a shorter term, or{" "}
+                <button type="button" onClick={reset} className="link">
+                  clear the search
+                </button>
+                .
+              </p>
+            </div>
+          ) : (
+            <ul className="archive-list mt-8">
+              {results.map((entry) => (
+                <li className="archive-row" key={entry.name}>
+                  <div>
+                    <a
+                      href={entry.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="archive-name"
+                    >
+                      {entry.name}
+                    </a>
+                    <p className="archive-note">{entry.note}</p>
+                  </div>
+                  <span className="meta archive-kind">
+                    {kindLabels[entry.kind]}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        <div className="mt-12 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-lg text-sm text-muted-foreground">
+            The two main case studies are documented in full.
+          </p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <a href="/projects" className="text-link">
+              Selected work
+            </a>
+            <a
+              href={site.githubRepos}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-link text-muted-foreground hover:text-foreground"
+            >
+              All repositories
+            </a>
+          </div>
+        </div>
+
+        <div className="mt-16 border-t border-border pt-8">
+          <p className="max-w-2xl text-sm text-muted-foreground">
+            Some of these are classroom exercises kept public for reference.
+            Others are utilities I use every day.
+          </p>
+        </div>
       </div>
     </div>
   )

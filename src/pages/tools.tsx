@@ -1,65 +1,78 @@
+import { Link } from "react-router-dom"
 import { CopyCommand } from "@/components/copy-command"
 import { PageHeader } from "@/components/page-header"
 import { Seo } from "@/components/seo"
-import { Badge } from "@/components/ui/badge"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { site } from "@/data/site"
 import { tools } from "@/data/tools"
 
 export default function Tools() {
   return (
-    <div className="flex flex-col gap-12">
+    <div className="container-editorial page">
       <Seo
-        title="Tools · Devraj Khatiwada"
+        title={`Tools — ${site.name}`}
         description="Small, dependency-light utilities for the Omarchy Linux desktop: bsdate, minimize, and ytmp3."
         path="/tools"
         ogImage="/og/tools.png"
       />
+
       <PageHeader
-        kicker="Developer tools"
         title="Utilities for the Omarchy Linux desktop."
-        lede="Small, dependency-light scripts I use every day and keep maintained."
+        lede="Small, dependency-light scripts I use every day and keep maintained. Each one solves a narrow problem and stays out of the way."
       />
 
-      <div className="grid gap-5 md:grid-cols-2">
-        {tools.map((tool) => (
-          <Card key={tool.id} className="flex flex-col">
-            <CardHeader className="gap-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <CardTitle className="font-mono text-lg">
-                  {tool.name}
+      <div className="page-content">
+        <div className="tool-list">
+          {tools.map((tool) => (
+            <article className="tool-item" key={tool.id}>
+              <div>
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <h2 className="tool-name">{tool.name}</h2>
                   {tool.alias ? (
-                    <span className="text-muted-foreground">
-                      {" "}
-                      ({tool.alias})
-                    </span>
+                    <span className="meta">({tool.alias})</span>
                   ) : null}
-                </CardTitle>
-                <Badge variant="outline" className="font-mono">
-                  {tool.status}
-                </Badge>
+                </div>
+                <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
+                  {tool.description}
+                </p>
+                <p className="meta mt-4">{tool.stack}</p>
+
+                {tool.command ? (
+                  <div className="mt-5 max-w-xl">
+                    <CopyCommand command={tool.command} />
+                  </div>
+                ) : null}
               </div>
-            </CardHeader>
-            <CardContent className="flex flex-1 flex-col gap-4">
-              <p className="text-sm text-muted-foreground">
-                {tool.description}
-              </p>
-              <p className="font-mono text-xs text-muted-foreground">
-                {tool.stack}
-              </p>
-              <div className="mt-auto flex flex-col gap-3">
-                {tool.command ? <CopyCommand command={tool.command} /> : null}
+
+              <div className="tool-meta">
+                <p className="meta">{tool.status}</p>
                 <a
                   href={tool.repo}
                   target="_blank"
-                  rel="noopener"
-                  className="text-sm text-primary underline underline-offset-4"
+                  rel="noopener noreferrer"
+                  className="text-link"
                 >
                   Repository
                 </a>
               </div>
-            </CardContent>
-          </Card>
-        ))}
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-16 border-t border-border pt-8">
+          <div className="mt-4 grid gap-8 lg:grid-cols-12">
+            <p className="max-w-2xl text-sm text-muted-foreground lg:col-span-7">
+              Omarchy is an Arch-based Linux desktop built on Hyprland. These
+              tools began as personal fixes: a Nepali date in the bar, a way to
+              minimise windows without a daemon, and a quick downloader. They
+              are published because other people found them useful too.
+            </p>
+            <div className="lg:col-span-4 lg:col-start-9">
+              <Link to="/archive" className="text-link">
+                More experiments
+              </Link>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   )

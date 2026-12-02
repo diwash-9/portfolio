@@ -71,9 +71,7 @@ async function launchBrowser() {
 async function readRoutes() {
   const sitemap = await readFile(path.join(outDir, "sitemap.xml"), "utf8")
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
-  const urlsByRoute = new Map(
-    locs.map((loc) => [new URL(loc).pathname, loc])
-  )
+  const urlsByRoute = new Map(locs.map((loc) => [new URL(loc).pathname, loc]))
   // Keep order stable and drop duplicates.
   const routes = [...new Set(urlsByRoute.keys())]
   return { routes, urlsByRoute }
@@ -85,8 +83,100 @@ function outputFileFor(route) {
   return path.join(outDir, clean, "index.html")
 }
 
-/** Give each static shell the canonical/OG URL for its route. */
+/** Per-route metadata for the static shell fallback (no browser required). */
+const ROUTE_META = {
+  "/": {
+    title: "Devraj Khatiwada — Computer Science, Software, Teaching",
+    description:
+      "Devraj Khatiwada is a B.Sc. CSIT student at Tribhuvan University, builder of Bidhan and Matchday, and founder of Digital Nomad Academy.",
+    image: "/og.png",
+    type: "website",
+  },
+  "/projects": {
+    title: "Projects — Devraj Khatiwada",
+    description:
+      "Bidhan and Matchday: web applications Devraj Khatiwada has carried from idea to something people use.",
+    image: "/og/projects.png",
+    type: "website",
+  },
+  "/projects/bidhan": {
+    title: "Bidhan — Devraj Khatiwada",
+    description:
+      "The Constitution of Nepal, rebuilt as lessons you can finish.",
+    image: "/og/bidhan.png",
+    type: "article",
+  },
+  "/projects/matchday": {
+    title: "Matchday — Devraj Khatiwada",
+    description: "Tournament operations, from the draw to the certificates.",
+    image: "/og/matchday.png",
+    type: "article",
+  },
+  "/writing": {
+    title: "Writing — Devraj Khatiwada",
+    description:
+      "Notes and experiments on software, data, and computer science education by Devraj Khatiwada.",
+    image: "/og/writing.png",
+    type: "website",
+  },
+  "/teaching": {
+    title: "Teaching — Devraj Khatiwada",
+    description:
+      "Video lectures for CSIT, BCA, BIM, and engineering students through Digital Nomad Academy.",
+    image: "/og/teaching.png",
+    type: "website",
+  },
+  "/tools": {
+    title: "Tools — Devraj Khatiwada",
+    description:
+      "Small, dependency-light utilities for the Omarchy Linux desktop: bsdate, minimize, and ytmp3.",
+    image: "/og/tools.png",
+    type: "website",
+  },
+  "/archive": {
+    title: "Archive — Devraj Khatiwada",
+    description:
+      "Coursework, games, and utilities: everything else Devraj Khatiwada has built, searchable.",
+    image: "/og/archive.png",
+    type: "website",
+  },
+  "/credentials": {
+    title: "Credentials — Devraj Khatiwada",
+    description:
+      "Certificates, hackathons, workshops, and recognitions earned by Devraj Khatiwada, with the originals to view.",
+    image: "/og/credentials.png",
+    type: "website",
+  },
+  "/about": {
+    title: "About — Devraj Khatiwada",
+    description:
+      "Devraj Khatiwada is a B.Sc. CSIT student at Tribhuvan University, a full-stack developer, and the founder of Digital Nomad Academy.",
+    image: "/og/about.png",
+    type: "profile",
+  },
+}
+
+const SITE_ORIGIN = "https://www.devrajkhatiwada.com.np"
+
+function replaceTag(html, attr, key, value) {
+  const pattern = new RegExp(
+    `(<meta\\s+${attr}="${key}"[^>]*content=")[^"]*(")`
+  )
+  return html.replace(pattern, `$1${value}$2`)
+}
+
+function escapeHtml(value) {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+}
+
+/** Give each static shell the canonical/OG URL and page metadata for its route. */
 function shellForRoute(shell, url) {
+  const route = new URL(url).pathname
+  const meta = ROUTE_META[route]
   const canonical = `<link rel="canonical" href="${url}">`
   let html = shell
   if (html.includes('rel="canonical"')) {
@@ -94,10 +184,38 @@ function shellForRoute(shell, url) {
   } else {
     html = html.replace("</head>", `    ${canonical}\n  </head>`)
   }
-  return html.replace(
+  html = html.replace(
     /(<meta property="og:url" content=")[^"]*("[^>]*>)/,
     `$1${url}$2`
   )
+
+  if (!meta) return html
+
+  const image = `${SITE_ORIGIN}${meta.image}`
+  html = html.replace(
+    /<title>[^<]*<\/title>/,
+    `<title>${escapeHtml(meta.title)}</title>`
+  )
+  html = replaceTag(html, "name", "description", escapeHtml(meta.description))
+  html = replaceTag(html, "property", "og:title", escapeHtml(meta.title))
+  html = replaceTag(
+    html,
+    "property",
+    "og:description",
+    escapeHtml(meta.description)
+  )
+  html = replaceTag(html, "property", "og:type", meta.type)
+  html = replaceTag(html, "property", "og:image", image)
+  html = replaceTag(html, "property", "og:image:alt", escapeHtml(meta.title))
+  html = replaceTag(html, "name", "twitter:title", escapeHtml(meta.title))
+  html = replaceTag(
+    html,
+    "name",
+    "twitter:description",
+    escapeHtml(meta.description)
+  )
+  html = replaceTag(html, "name", "twitter:image", image)
+  return html
 }
 
 /**
@@ -110,11 +228,7 @@ async function writeShells(routes, urlsByRoute) {
   for (const route of routes) {
     const file = outputFileFor(route)
     await mkdir(path.dirname(file), { recursive: true })
-    await writeFile(
-      file,
-      shellForRoute(shell, urlsByRoute.get(route)),
-      "utf8"
-    )
+    await writeFile(file, shellForRoute(shell, urlsByRoute.get(route)), "utf8")
     log(`wrote ${path.relative(root, file)} (static shell)`)
   }
   log(`done: ${routes.length} pages (static shell fallback)`)

@@ -1,67 +1,160 @@
-import { ExternalLink } from "lucide-react"
+import { Link } from "react-router-dom"
 import { PageHeader } from "@/components/page-header"
 import { Seo } from "@/components/seo"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { playlists } from "@/data/teaching"
 import { site } from "@/data/site"
+import {
+  academy,
+  playlists,
+  teachingPrinciples,
+  teachingStats,
+} from "@/data/teaching"
 
 export default function Teaching() {
   return (
-    <div className="flex flex-col gap-12">
+    <div className="container-editorial page">
       <Seo
-        title="Teaching · Devraj Khatiwada"
+        title={`Teaching — ${site.name}`}
         description="Video lectures for CSIT, BCA, BIM, and engineering students through Digital Nomad Academy."
         path="/teaching"
         ogImage="/og/teaching.png"
       />
+
       <PageHeader
-        kicker="Teaching"
-        title="Video lectures for CSIT, BCA, BIM, and engineering students."
-        lede="Through Digital Nomad Academy, plus study material work with HamroCSIT."
+        title="Technical ideas, made easier to reach."
+        lede="Through Digital Nomad Academy, I publish structured lectures and study material for students working through computer science syllabi in Nepal."
       />
 
-      <div className="flex flex-col gap-5">
-        {playlists.map((playlist) => (
-          <Card key={playlist.id}>
-            <CardHeader className="gap-3">
-              <CardTitle>{playlist.title}</CardTitle>
-              <p className="flex flex-wrap gap-x-3 font-mono text-xs text-muted-foreground">
-                <span>{playlist.videos} videos</span>
-                <span aria-hidden="true">·</span>
-                <span>{playlist.channel}</span>
-              </p>
-            </CardHeader>
-            <CardContent className="flex flex-col gap-2">
-              <p className="text-sm">
-                <span className="font-medium">About:</span> {playlist.about}
-              </p>
-              <p className="text-sm text-muted-foreground">
-                <span className="font-medium text-foreground">For:</span>{" "}
-                {playlist.for}
-              </p>
+      <div className="page-content">
+        <section className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <h2 className="section-title">Digital Nomad Academy</h2>
+            <p className="mt-5 max-w-2xl text-base text-muted-foreground">
+              {academy.description}
+            </p>
+            <p className="mt-4 max-w-2xl text-base text-muted-foreground">
+              {academy.reach}
+            </p>
+            <a
+              href={academy.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-primary mt-7"
+            >
+              Visit the channel
+            </a>
+          </div>
+
+          <div className="lg:col-span-4 lg:col-start-9">
+            <dl className="fact-list">
+              {teachingStats.map((stat) => (
+                <div className="fact-row" key={stat.label}>
+                  <dt className="fact-label">{stat.label}</dt>
+                  <dd className="fact-value font-display text-2xl leading-none">
+                    {stat.value}
+                  </dd>
+                </div>
+              ))}
+              <div className="fact-row">
+                <dt className="fact-label">Role</dt>
+                <dd className="fact-value">{academy.role}</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <section className="mt-16 border-t border-border pt-10">
+          <div className="section-head">
+            <div className="section-head-row">
+              <h2 className="section-title">Selected lectures.</h2>
               <a
+                href={academy.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-link"
+              >
+                All videos
+              </a>
+            </div>
+          </div>
+
+          <div>
+            {playlists.map((playlist) => (
+              <a
+                key={playlist.id}
                 href={playlist.href}
                 target="_blank"
-                rel="noopener"
-                className="mt-2 inline-flex w-fit items-center gap-1.5 text-sm text-primary underline underline-offset-4"
+                rel="noopener noreferrer"
+                className="group grid gap-4 border-t border-border py-6 no-underline last:border-b md:grid-cols-[1fr_12rem] md:gap-8"
               >
-                Open on YouTube <ExternalLink className="size-3.5" />
+                <div>
+                  <h3 className="writing-title">{playlist.title}</h3>
+                  <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+                    {playlist.about}
+                  </p>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    <span className="font-medium text-foreground">For:</span>{" "}
+                    {playlist.for}
+                  </p>
+                </div>
+                <div className="flex flex-col gap-2 md:items-end">
+                  <span className="meta">{playlist.videos} videos</span>
+                </div>
               </a>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+            ))}
+          </div>
+        </section>
 
-      <p className="text-sm">
-        <a
-          href={site.youtube}
-          target="_blank"
-          rel="noopener"
-          className="text-primary underline underline-offset-4"
-        >
-          Digital Nomad Academy on YouTube
-        </a>
-      </p>
+        <section className="mt-16 border-t border-border pt-10">
+          <div className="section-head">
+            <div className="section-head-row">
+              <h2 className="section-title">How the lessons are built.</h2>
+            </div>
+          </div>
+          <div className="grid gap-8 md:grid-cols-3">
+            {teachingPrinciples.map((principle) => (
+              <div
+                className="border-t border-foreground pt-4"
+                key={principle.title}
+              >
+                <h3 className="font-display mt-3 text-2xl leading-tight">
+                  {principle.title}
+                </h3>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {principle.note}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-16 border-t border-foreground pt-10">
+          <div className="grid gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <h2 className="section-title">
+                Study material and collaboration.
+              </h2>
+              <p className="mt-4 max-w-xl text-base text-muted-foreground">
+                I also contribute study material with HamroCSIT. If you teach a
+                computer science course, run a study group, or need a technical
+                explainer, I am open to collaborating.
+              </p>
+              <Link to="/#contact" className="text-link mt-6">
+                Start a conversation
+              </Link>
+            </div>
+            <div className="lg:col-span-4 lg:col-start-9">
+              <a
+                href={academy.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline w-fit"
+              >
+                YouTube channel
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
     </div>
   )
 }
