@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom"
 import { CopyEmail } from "@/components/copy-email"
 import { PageHeader } from "@/components/page-header"
+import { Portrait } from "@/components/portrait"
 import { Seo } from "@/components/seo"
 import {
   education,
@@ -63,6 +64,7 @@ export default function About() {
         </div>
 
         <div className="lg:col-span-4 lg:col-start-9">
+          <Portrait className="mb-8" />
           <dl className="fact-list">
             {facts.map((fact) => (
               <div className="fact-row" key={fact.label}>

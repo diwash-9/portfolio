@@ -482,6 +482,22 @@
     gap: 2.5rem;
   }
 
+  .portrait {
+    width: 100%;
+    max-width: 24rem;
+    border: 1px solid var(--rule);
+    background: var(--paper-raised);
+    padding: 0.5rem;
+  }
+
+  .portrait-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
   .hero-lede {
     max-width: 42rem;
     font-size: clamp(1.25rem, 1.9vw, 1.55rem);
@@ -1281,7 +1297,7 @@
 
   .hero-grid {
     grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
-    align-items: end;
+    align-items: start;
     gap: 3.5rem;
   }
 

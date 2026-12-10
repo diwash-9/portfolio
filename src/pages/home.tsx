@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom"
 import { CopyEmail } from "@/components/copy-email"
+import { Portrait } from "@/components/portrait"
 import { ProjectRow } from "@/components/project-row"
 import { Seo } from "@/components/seo"
 import { credentials } from "@/data/credentials"
@@ -22,6 +23,7 @@ const personSchema = {
   "@type": "Person",
   name: site.name,
   url: site.url,
+  image: `${site.url}/devraj.jpg`,
   email: `mailto:${site.email}`,
   jobTitle: "Computer Science Student",
   description:
@@ -116,6 +118,7 @@ export default function Home() {
             </div>
 
             <div>
+              <Portrait loading="eager" className="mb-7" />
               <dl className="fact-list">
                 {facts.map((fact) => (
                   <div className="fact-row" key={fact.label}>
