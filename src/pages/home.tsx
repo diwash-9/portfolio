@@ -483,7 +483,7 @@ export default function Home() {
       <section className="section" id="contact">
         <div className="container-editorial">
           <div className="grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
+            <div className="contact-email-wrap lg:col-span-7">
               <h2 className="section-title">
                 Have a problem worth working on?
               </h2>

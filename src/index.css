@@ -915,17 +915,23 @@
     padding-block: 0.85rem;
   }
 
+  .contact-email-wrap {
+    container-type: inline-size;
+  }
+
   .contact-email {
     display: inline-flex;
     align-items: center;
     max-width: 100%;
     color: var(--ink);
     font-family: var(--font-sans);
-    font-size: clamp(1.5rem, 4.4vw, 3.4rem);
+    font-size: clamp(1rem, 3.4vw, 2.9rem);
+    /* Size against the column, not the viewport, so the address stays on one line. */
+    font-size: clamp(1rem, 6.8cqw, 3.4rem);
     font-weight: 600;
     letter-spacing: -0.045em;
     line-height: 1.05;
-    overflow-wrap: anywhere;
+    white-space: nowrap;
     text-decoration: none;
     transition: color 160ms ease;
   }

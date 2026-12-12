@@ -9,7 +9,7 @@ export const site = {
   url: "https://www.devrajkhatiwada.com.np",
   location: "Kathmandu, Nepal",
   timeZone: "Asia/Kathmandu",
-  email: "devrajkhatiwada003@gmail.com",
+  email: "devrajkhatiwada004@gmail.com",
   github: "https://github.com/diwash-9",
   githubRepos: "https://github.com/diwash-9?tab=repositories",
   linkedin: "https://www.linkedin.com/in/devrajkhatiwada/",
