@@ -88,14 +88,14 @@ const ROUTE_META = {
   "/": {
     title: "Devraj Khatiwada — Computer Science, Software, Teaching",
     description:
-      "Devraj Khatiwada is a B.Sc. CSIT student at Tribhuvan University, builder of Bidhan and Matchday, and founder of Digital Nomad Academy.",
+      "Devraj Khatiwada is a B.Sc. CSIT student at Tribhuvan University, builder of Bidhan, Matchday, and CheckAnything, and founder of Digital Nomad Academy.",
     image: "/og.png",
     type: "website",
   },
   "/projects": {
     title: "Projects — Devraj Khatiwada",
     description:
-      "Bidhan and Matchday: web applications Devraj Khatiwada has carried from idea to something people use.",
+      "Bidhan, Matchday, and CheckAnything: web applications Devraj Khatiwada has carried from idea to something people use.",
     image: "/og/projects.png",
     type: "website",
   },
@@ -110,6 +110,12 @@ const ROUTE_META = {
     title: "Matchday — Devraj Khatiwada",
     description: "Tournament operations, from the draw to the certificates.",
     image: "/og/matchday.png",
+    type: "article",
+  },
+  "/projects/checkanything": {
+    title: "CheckAnything — Devraj Khatiwada",
+    description: "One converter that gets Nepali land units right.",
+    image: "/og/checkanything.png",
     type: "article",
   },
   "/writing": {

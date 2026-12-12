@@ -19,7 +19,7 @@ export const site = {
   intro: "I study computer science, build software, and teach what I learn.",
   lede: "My work sits between the classroom and the editor: full-stack web applications, small Linux tools, and technical lessons for students across Nepal.",
   currently:
-    "Building Bidhan and Matchday; learning how AI systems are designed, evaluated, and taught.",
+    "Building Bidhan, Matchday, and CheckAnything; learning how AI systems are designed, evaluated, and taught.",
   availability:
     "Interested in software engineering internships, research collaborations, and teaching work.",
 } as const
@@ -118,7 +118,7 @@ export const facts = [
   { label: "Based in", value: "Kathmandu, Nepal" },
   { label: "Studying", value: "B.Sc. CSIT, Tribhuvan University" },
   { label: "Focus", value: "Software, AI/ML, education" },
-  { label: "Currently", value: "Building Bidhan and Matchday" },
+  { label: "Currently", value: "Building Bidhan, Matchday, and CheckAnything" },
 ]
 
 export const education = [

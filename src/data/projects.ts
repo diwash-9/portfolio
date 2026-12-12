@@ -86,4 +86,36 @@ export const projects: Project[] = [
     links: [{ label: "Open the app", href: "https://matchdayhq.vercel.app" }],
     note: "Source is private for now.",
   },
+  {
+    id: "checkanything",
+    slug: "checkanything",
+    title: "CheckAnything",
+    kind: "Web application",
+    status: "Live",
+    tagline: "One converter that gets Nepali land units right.",
+    problem:
+      "Unit converters online are fragmented, ad-heavy, and often wrong on the local measures that matter. In Nepal, land is still bought, sold, and inherited in bigha, kattha, ropani, aana, paisa, and daam — units most converters skip or round badly.",
+    summary:
+      "CheckAnything converts across currency, length, mass, area, temperature, time, data, energy, speed, and more from one interface. Nepal's customary land units are first-class, with factors sourced from the Standard Measurement and Weight Act, 1968, alongside visual tools for comparing measurements.",
+    role: "Independent project — product design, conversion engine, interface, tests, and deployment.",
+    features: [
+      "15 categories and 107 units in one converter",
+      "Bigha, kattha, dhur, ropani, aana, paisa, and daam",
+      "Land factors sourced from the 1968 national standard",
+      "Type-to-convert with swap, precision, and copy",
+      "Live currency rates through a server-side proxy",
+      "Unit search, saved pairs, recent conversions, and visual comparators",
+    ],
+    specs: [
+      { label: "Stack", value: "React 19, TypeScript, Vite, Tailwind CSS" },
+      { label: "Coverage", value: "15 categories, 107 units, 57 tests" },
+    ],
+    links: [
+      { label: "Open the app", href: "https://checkanything.vercel.app" },
+      {
+        label: "Repository",
+        href: "https://github.com/diwash-9/checkanything",
+      },
+    ],
+  },
 ]

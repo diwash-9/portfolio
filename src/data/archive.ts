@@ -37,6 +37,14 @@ export const archive: ArchiveEntry[] = [
     search: "matchday tournament fixtures brackets next.js prisma turso",
   },
   {
+    name: "CheckAnything",
+    kind: "applications",
+    note: "Universal unit converter with Nepali land units. Details above.",
+    href: "https://checkanything.vercel.app",
+    search:
+      "checkanything unit converter currency nepali land bigha ropani aana kattha react typescript vite tailwind",
+  },
+  {
     name: "omarchy-bsdate",
     kind: "tools",
     note: "Nepali date widget for the Omarchy bar. Details above.",

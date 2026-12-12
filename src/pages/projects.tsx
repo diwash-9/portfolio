@@ -10,14 +10,14 @@ export default function Projects() {
     <div className="container-editorial page">
       <Seo
         title={`Projects — ${site.name}`}
-        description="Bidhan and Matchday: web applications Devraj Khatiwada has carried from idea to something people use."
+        description="Bidhan, Matchday, and CheckAnything: web applications Devraj Khatiwada has carried from idea to something people use."
         path="/projects"
         ogImage="/og/projects.png"
       />
 
       <PageHeader
         title="Software built end to end."
-        lede="Two applications carried from an idea to something people use, with the decisions, trade-offs, and stack behind each one."
+        lede="Three applications carried from an idea to something people use, with the decisions, trade-offs, and stack behind each one."
       />
 
       <div className="page-content">

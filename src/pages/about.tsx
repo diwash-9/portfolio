@@ -43,10 +43,11 @@ export default function About() {
           <p>
             Outside class, I build web applications. Bidhan turns the
             Constitution of Nepal into a lesson path with quizzes; Matchday
-            handles tournament operations from registration to certificates. I
-            also maintain utilities for the Omarchy Linux desktop. These
-            projects are how I test what I am learning: a small, complete
-            product teaches more than a folder of exercises.
+            handles tournament operations from registration to certificates;
+            CheckAnything converts units and treats Nepali land measures as
+            first-class citizens. I also maintain utilities for the Omarchy
+            Linux desktop. These projects are how I test what I am learning: a
+            small, complete product teaches more than a folder of exercises.
           </p>
           <p>
             Teaching has been part of my work since 2024, when I started Digital

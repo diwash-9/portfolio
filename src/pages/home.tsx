@@ -27,7 +27,7 @@ const personSchema = {
   email: `mailto:${site.email}`,
   jobTitle: "Computer Science Student",
   description:
-    "B.Sc. CSIT student at Tribhuvan University, builder of Bidhan and Matchday, and founder of Digital Nomad Academy.",
+    "B.Sc. CSIT student at Tribhuvan University, builder of Bidhan, Matchday, and CheckAnything, and founder of Digital Nomad Academy.",
   alumniOf: {
     "@type": "CollegeOrUniversity",
     name: "Samriddhi College, Tribhuvan University",
@@ -48,7 +48,7 @@ const personSchema = {
 const threads = [
   {
     label: "Web applications",
-    value: "Bidhan, Matchday",
+    value: "Bidhan, Matchday, CheckAnything",
   },
   {
     label: "Linux tools",
@@ -71,7 +71,7 @@ export default function Home() {
     <>
       <Seo
         title={`${site.name} — Computer Science, Software, Teaching`}
-        description="Devraj Khatiwada is a B.Sc. CSIT student at Tribhuvan University, builder of Bidhan and Matchday, and founder of Digital Nomad Academy."
+        description="Devraj Khatiwada is a B.Sc. CSIT student at Tribhuvan University, builder of Bidhan, Matchday, and CheckAnything, and founder of Digital Nomad Academy."
         path="/"
         jsonLd={personSchema}
       />
@@ -172,11 +172,12 @@ export default function Home() {
                 </p>
                 <p>
                   Most of my work is full-stack web development. I built Bidhan,
-                  a study platform for the Constitution of Nepal, and Matchday,
-                  a tournament operations tool. Alongside that, I maintain a few
-                  utilities for the Omarchy Linux desktop, where the constraint
-                  is usually the same: make something small, dependable, and
-                  easy to understand.
+                  a study platform for the Constitution of Nepal; Matchday, a
+                  tournament operations tool; and CheckAnything, a unit
+                  converter built around Nepali land measures. Alongside that, I
+                  maintain a few utilities for the Omarchy Linux desktop, where
+                  the constraint is usually the same: make something small,
+                  dependable, and easy to understand.
                 </p>
                 <p>
                   Teaching is the other half. Through Digital Nomad Academy, I

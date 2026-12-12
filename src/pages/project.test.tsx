@@ -24,6 +24,17 @@ describe("Project detail page", () => {
     ).toBeInTheDocument()
   })
 
+  it("renders the CheckAnything case study", () => {
+    renderAt("/projects/checkanything")
+
+    expect(
+      screen.getByRole("heading", { name: "CheckAnything" })
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText("15 categories and 107 units in one converter")
+    ).toBeInTheDocument()
+  })
+
   it("shows a fallback for an unknown slug", () => {
     renderAt("/projects/does-not-exist")
 

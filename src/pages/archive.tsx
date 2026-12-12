@@ -43,7 +43,7 @@ export default function Archive() {
 
       <PageHeader
         title="Coursework, games, and utilities."
-        lede="Everything else I have built, searchable. The two large projects live on the projects page."
+        lede="Everything else I have built, searchable. The three large projects live on the projects page."
       />
 
       <div className="page-content">
@@ -124,7 +124,7 @@ export default function Archive() {
 
         <div className="mt-12 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-lg text-sm text-muted-foreground">
-            The two main case studies are documented in full.
+            The main case studies are documented in full.
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <a href="/projects" className="text-link">
